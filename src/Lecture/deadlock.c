@@ -13,7 +13,8 @@ int main(int argc, char** argv) {
 
   int msg_to_send = 1;
   int msg_to_recv;
-  MPI_Ssend(&msg_to_send, 1, MPI_INT, other_rank, 0, MPI_COMM_WORLD);
+  MPI_Send(&msg_to_send, 1, MPI_INT, other_rank, 0, MPI_COMM_WORLD);
+  printf("Received %d from %d\n", msg_to_recv, my_rank);
   MPI_Recv(&msg_to_recv, 1, MPI_INT, other_rank, MPI_ANY_TAG, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
   
   MPI_Finalize();
